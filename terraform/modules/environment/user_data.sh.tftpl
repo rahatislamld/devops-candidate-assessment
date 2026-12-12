@@ -1,0 +1,17 @@
+#!/bin/bash
+set -euxo pipefail
+
+export DEBIAN_FRONTEND=noninteractive
+apt-get update
+apt-get install -y docker.io awscli snapd
+systemctl enable --now docker
+
+# Ensure the Systems Manager Agent is installed and running.
+snap install amazon-ssm-agent --classic || true
+systemctl enable --now snap.amazon-ssm-agent.amazon-ssm-agent.service || true
+
+usermod -aG docker ubuntu || true
+systemctl enable docker
+
+# Record bootstrap completion for troubleshooting.
+echo "SSM and Docker bootstrap completed in ${aws_region}" > /var/log/devops-assessment-bootstrap.log

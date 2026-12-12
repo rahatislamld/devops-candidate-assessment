@@ -1,0 +1,6 @@
+aws_region               = "ap-southeast-1"
+instance_type             = "t3.micro"
+app_ingress_cidr          = "REPLACE_WITH_YOUR_PUBLIC_IP/32"
+github_repository         = "rahatislamld/devops-candidate-assessment"
+github_branch             = "main"
+github_oidc_provider_arn  = "arn:aws:iam::YOUR_ACCOUNT_ID:oidc-provider/token.actions.githubusercontent.com"
