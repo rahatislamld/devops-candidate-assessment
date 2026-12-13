@@ -30,3 +30,9 @@ variable "github_oidc_provider_arn" {
   type        = string
   description = "OIDC provider ARN created once by the bootstrap configuration."
 }
+
+variable "github_oidc_repo_subject" {
+  type        = string
+  default     = ""
+  description = "OWNER@OWNER_ID/REPO@REPO_ID for repositories using immutable OIDC subjects."
+}
