@@ -27,3 +27,9 @@ variable "github_oidc_provider_arn" {
   type        = string
   description = "Copy this from bootstrap output."
 }
+
+variable "github_oidc_repo_subject" {
+  type        = string
+  default     = ""
+  description = "OWNER@OWNER_ID/REPO@REPO_ID for repositories using immutable OIDC subjects."
+}

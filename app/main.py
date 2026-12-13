@@ -4,11 +4,10 @@ import logging
 import os
 import time
 from contextlib import asynccontextmanager
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 
 from fastapi import FastAPI, Request, Response
-from prometheus_client import Counter, Histogram, CONTENT_TYPE_LATEST, generate_latest
-
+from prometheus_client import CONTENT_TYPE_LATEST, Counter, Histogram, generate_latest
 
 # Environment-based configuration
 PORT = int(os.getenv("PORT", "8000"))
@@ -21,7 +20,7 @@ APP_VERSION = os.getenv("APP_VERSION", "1.0.0")
 class JSONFormatter(logging.Formatter):
     def format(self, record):
         log_data = {
-            "timestamp": datetime.now(timezone.utc).isoformat(),
+            "timestamp": datetime.now(UTC).isoformat(),
             "level": record.levelname,
             "logger": record.name,
             "message": record.getMessage(),

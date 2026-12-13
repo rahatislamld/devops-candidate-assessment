@@ -26,7 +26,7 @@ LABEL org.opencontainers.image.title="DevOps Candidate Assessment" \
       org.opencontainers.image.description="FastAPI production deployment assessment" \
       org.opencontainers.image.version="${VERSION}" \
       org.opencontainers.image.revision="${VCS_REF}" \
-      org.opencontainers.image.source="https://github.com/"
+      org.opencontainers.image.source="https://github.com/rahatislamld/devops-candidate-assessment"
 
 # Create non-root user
 RUN useradd --system --create-home --uid 10001 appuser
@@ -41,7 +41,7 @@ ENV PYTHONUNBUFFERED=1
 ENV PORT=8000
 ENV LOG_LEVEL=INFO
 ENV ENVIRONMENT=production
-ENV APP_VERSION=1.0.0
+ENV APP_VERSION=${VERSION}
 
 USER 10001:10001
 

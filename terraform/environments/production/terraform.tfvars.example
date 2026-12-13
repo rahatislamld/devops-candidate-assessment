@@ -4,3 +4,5 @@ app_ingress_cidr          = "REPLACE_WITH_YOUR_PUBLIC_IP/32"
 github_repository         = "rahatislamld/devops-candidate-assessment"
 github_branch             = "main"
 github_oidc_provider_arn  = "arn:aws:iam::YOUR_ACCOUNT_ID:oidc-provider/token.actions.githubusercontent.com"
+
+github_oidc_repo_subject  = "rahatislamld@OWNER_ID/devops-candidate-assessment@REPO_ID"
