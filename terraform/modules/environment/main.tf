@@ -141,6 +141,7 @@ resource "aws_iam_instance_profile" "ec2" {
   role = aws_iam_role.ec2.name
 }
 
+
 resource "aws_instance" "app" {
   ami                         = data.aws_ami.ubuntu.id
   instance_type               = var.instance_type
@@ -163,13 +164,18 @@ resource "aws_instance" "app" {
     aws_region = var.aws_region
   })
 
-  depends_on = [aws_iam_role_policy_attachment.ssm_core]
+  user_data_replace_on_change = true
+
+  depends_on = [
+    aws_iam_role_policy_attachment.ssm_core
+  ]
 
   tags = {
     Name        = "devops-assessment-${var.environment}"
     Environment = var.environment
   }
 }
+
 
 resource "aws_iam_role" "github_actions" {
   name = "devops-assessment-${var.environment}-github-actions"

@@ -3,31 +3,48 @@ set -euxo pipefail
 
 export DEBIAN_FRONTEND=noninteractive
 
-# Update Ubuntu packages
+# Log all bootstrap output
+exec > >(tee -a /var/log/devops-assessment-bootstrap.log) 2>&1
+
+echo "Starting EC2 bootstrap..."
+
+# Update package index
 apt-get update
 
-# Install Docker and required utilities
+# Install Docker and utilities
 apt-get install -y docker.io snapd curl unzip
 
-# Enable Docker
+# Start Docker
 systemctl enable --now docker
 
-# Install AWS CLI v2 (official AWS installer)
+# Verify Docker
+docker --version
+systemctl is-active docker
+
+# Add ubuntu user to Docker group
+usermod -aG docker ubuntu
+
+# Install AWS CLI v2
 cd /tmp
+
 curl -fsSL \
-  "https://awscli.amazonaws.com/awscli-exe-linux-x86_64.zip" \
+  https://awscli.amazonaws.com/awscli-exe-linux-x86_64.zip \
   -o awscliv2.zip
 
 unzip -q -o awscliv2.zip
 /tmp/aws/install --update
 
-# Install and start SSM Agent
-snap install amazon-ssm-agent --classic || true
-systemctl enable --now snap.amazon-ssm-agent.amazon-ssm-agent.service || true
+aws --version
 
-# Allow Ubuntu user to run Docker
-usermod -aG docker ubuntu
+# Wait for Snap initialization
+snap wait system seed.loaded
 
-# Record bootstrap completion
-echo "SSM and Docker bootstrap completed in ${aws_region}" \
-  > /var/log/devops-assessment-bootstrap.log
+# Install SSM Agent
+snap install amazon-ssm-agent --classic
+
+systemctl enable --now snap.amazon-ssm-agent.amazon-ssm-agent.service
+
+# Verify SSM
+systemctl is-active snap.amazon-ssm-agent.amazon-ssm-agent.service
+
+echo "Bootstrap completed successfully in ${aws_region}"

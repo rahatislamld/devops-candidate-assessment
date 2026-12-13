@@ -1,6 +1,6 @@
 terraform {
   backend "s3" {
-    bucket       = "REPLACE_WITH_BOOTSTRAP_BUCKET"
+    bucket       = "devops-assessment-tfstate-943138168289-ap-southeast-1"
     key          = "devops-assessment/production/terraform.tfstate"
     region       = "ap-southeast-1"
     encrypt      = true
