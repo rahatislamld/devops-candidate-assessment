@@ -1,0 +1,61 @@
+
+$ kubectl -n devops rollout status deployment/devops-api --timeout=120s
+deployment "devops-api" successfully rolled out
+
+$ curl -s http://localhost:8088/
+{"message":"Hello from DevOps Task!","status":"running","version":"1.0.0"}
+
+$ kubectl -n devops set image deployment/devops-api api=devops-app:2.0.0
+deployment.apps/devops-api image updated
+
+$ kubectl -n devops annotate deployment/devops-api kubernetes.io/change-cause=update to 2.0.0 --overwrite
+deployment.apps/devops-api annotated
+
+$ kubectl -n devops rollout status deployment/devops-api --timeout=120s
+Waiting for deployment "devops-api" rollout to finish: 1 out of 2 new replicas have been updated...
+Waiting for deployment "devops-api" rollout to finish: 1 out of 2 new replicas have been updated...
+Waiting for deployment "devops-api" rollout to finish: 1 out of 2 new replicas have been updated...
+Waiting for deployment "devops-api" rollout to finish: 1 out of 2 new replicas have been updated...
+Waiting for deployment "devops-api" rollout to finish: 1 old replicas are pending termination...
+Waiting for deployment "devops-api" rollout to finish: 1 old replicas are pending termination...
+Waiting for deployment "devops-api" rollout to finish: 1 old replicas are pending termination...
+Waiting for deployment "devops-api" rollout to finish: 1 old replicas are pending termination...
+deployment "devops-api" successfully rolled out
+
+$ curl -s http://localhost:8088/
+{"message":"Hello from DevOps Task!","status":"running","version":"2.0.0"}
+
+$ kubectl -n devops rollout history deployment/devops-api
+deployment.apps/devops-api 
+REVISION  CHANGE-CAUSE
+1         <none>
+2         update to 2.0.0
+
+
+$ kubectl -n devops rollout undo deployment/devops-api
+deployment.apps/devops-api rolled back
+
+$ kubectl -n devops rollout status deployment/devops-api --timeout=120s
+Waiting for deployment "devops-api" rollout to finish: 0 out of 2 new replicas have been updated...
+Waiting for deployment "devops-api" rollout to finish: 1 out of 2 new replicas have been updated...
+Waiting for deployment "devops-api" rollout to finish: 1 out of 2 new replicas have been updated...
+Waiting for deployment "devops-api" rollout to finish: 1 out of 2 new replicas have been updated...
+Waiting for deployment "devops-api" rollout to finish: 1 out of 2 new replicas have been updated...
+Waiting for deployment "devops-api" rollout to finish: 1 old replicas are pending termination...
+Waiting for deployment "devops-api" rollout to finish: 1 old replicas are pending termination...
+Waiting for deployment "devops-api" rollout to finish: 1 old replicas are pending termination...
+Waiting for deployment "devops-api" rollout to finish: 1 old replicas are pending termination...
+deployment "devops-api" successfully rolled out
+
+$ curl -s http://localhost:8088/
+{"message":"Hello from DevOps Task!","status":"running","version":"1.0.0"}
+
+$ kubectl -n devops get pods,hpa
+NAME                              READY   STATUS    RESTARTS   AGE
+pod/devops-api-7f9dc9f7f9-cms6x   1/1     Running   0          20s
+pod/devops-api-7f9dc9f7f9-tbvgv   1/1     Running   0          32s
+
+NAME                                             REFERENCE               TARGETS       MINPODS   MAXPODS   REPLICAS   AGE
+horizontalpodautoscaler.autoscaling/devops-api   Deployment/devops-api   cpu: 8%/70%   2         5         2          2m59s
+
+Requests sent during update and rollback: 287, failed: 0
