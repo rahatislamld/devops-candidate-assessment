@@ -149,3 +149,39 @@ Only Grafana (bound to 127.0.0.1) and the app publish ports. The other component
 5. If the spike starts at a deploy, roll back; otherwise fix the failing path shown in the logs and confirm the ratio returns to zero.
 
 
+
+## System health script
+
+`scripts/system_health.sh` records CPU, memory, disk, load average and the top 5 processes by memory.
+
+```bash
+bash scripts/system_health.sh
+bash scripts/system_health.sh --json --disk 80 --cpu 90 --mem 85
+bash scripts/system_health.sh --help
+```
+
+| Exit code | Meaning |
+|---|---|
+| 0 | Healthy |
+| 1 | A warning threshold is exceeded |
+| 2 | A critical threshold is exceeded |
+| 3 | Script or usage error |
+
+`[WARNING]` messages are printed to stderr, so `--json` output stays valid. The log rotates at 1 MiB and keeps 5 old files. Only local filesystems are checked, without tmpfs and snap mounts, so a hung network share cannot block the run.
+
+### Run every 5 minutes (systemd)
+
+```bash
+sudo install -m 755 scripts/system_health.sh /usr/local/bin/system_health.sh
+sudo cp scripts/systemd/system-health.{service,timer} /etc/systemd/system/
+sudo systemctl daemon-reload
+sudo systemctl enable --now system-health.timer
+systemctl list-timers system-health.timer
+sudo tail -n 1 /var/log/system_health/health_log.txt
+```
+
+Cron alternative, using a log path your user can write to:
+
+```cron
+*/5 * * * * /usr/local/bin/system_health.sh --json --log "$HOME/health_log.txt" >/dev/null 2>&1
+```

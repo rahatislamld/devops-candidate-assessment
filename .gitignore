@@ -36,3 +36,4 @@ override.tf.json
 coverage.xml
 
 monitoring/alertmanager/discord_url
+health_log.txt*

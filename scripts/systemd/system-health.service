@@ -1,0 +1,13 @@
+[Unit]
+Description=Server health check
+
+[Service]
+Type=oneshot
+DynamicUser=yes
+ExecStart=/usr/local/bin/system_health.sh --json --log /var/log/system_health/health_log.txt
+LogsDirectory=system_health
+# Exit 1 (warning) is a normal result; exit 2 and 3 mark the unit as failed
+SuccessExitStatus=1
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=read-only
