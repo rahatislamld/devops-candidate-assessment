@@ -336,10 +336,6 @@ Only Grafana (bound to 127.0.0.1) and the app publish ports. The other component
 
 ![cadvisor metrics](docs/screenshots/cadvisor-metrics.png)
 
-**clusterinfo**
-
-![clusterinfo](docs/screenshots/clusterinfo.png)
-
 **discord alert**
 
 ![discord alert](docs/screenshots/discord-alert.png)
