@@ -11,7 +11,7 @@ services:
     container_name: devops-api
 
     ports:
-      - "8081:8000"
+      - "8080:8000"
 
     environment:
       PORT: "8000"

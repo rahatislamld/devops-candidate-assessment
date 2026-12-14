@@ -104,3 +104,48 @@ horizontalpodautoscaler.autoscaling/devops-api   Deployment/devops-api   cpu: 8%
 
 Requests sent during update and rollback: 287, failed: 0
 ```
+
+## Observability
+
+Prometheus, Grafana, Loki, Alloy, Node Exporter and cAdvisor run next to the app.
+
+```bash
+cp .env.example .env    # then set your own Grafana password
+docker compose -f docker-compose.yml -f docker-compose.monitoring.yml up -d --build
+bash scripts/generate-traffic.sh 300 errors
+```
+
+Grafana is at http://localhost:3000 and the app at http://localhost:8080. Dashboards and data sources are provisioned from `monitoring/`. Alert state is under Alerting > Alert rules; Alertmanager sends notifications to Discord; put the webhook URL in `monitoring/alertmanager/discord_url` (ignored by git).
+
+### Retention and labels
+- Prometheus keeps 15 days and Loki keeps 7 days (168h), enforced by the compactor.
+- Loki labels are `container`, `service` and `level`, which have few possible values. `path` and `status_code` are structured metadata: they can be filtered, but they do not create a new stream for every URL a scanner tries.
+
+### Alerts
+
+| Alert | Threshold and duration | Reasoning |
+|---|---|---|
+| AppInstanceDown | down for 1m | Four missed scrapes is a real outage, while a quick restart is ignored. |
+| HighErrorRate | 5xx above 5% for 2m | 4xx is excluded because it is usually a client mistake. Short for a demo-sized service, long enough to skip a single blip. |
+| HighLatencyP95 | above 500 ms for 5m | These endpoints normally answer in milliseconds. |
+| HostDiskUsageHigh | above 80% for 10m | Leaves time to clean up; disks fill slowly. |
+| ContainerMemoryNearLimit | above 90% of limit for 5m | Warns before the kernel kills the container. |
+
+### Access and privileges
+
+Only Grafana (bound to 127.0.0.1) and the app publish ports. The other components use the internal `monitoring` network. Prometheus also joins `scrape-host`, a bridge without outbound NAT, to reach Node Exporter.
+
+| Component | Access | Why, and the risk |
+|---|---|---|
+| Node Exporter | `/` read-only, host PID and network | Reads real host CPU, disk and network figures. It listens only on the bridge address 172.31.250.1. |
+| cAdvisor | privileged, `/dev/kmsg`, read-only `/`, `/sys`, `/var/run`, Docker and disk directories | Reads cgroups and container metadata, and detects out-of-memory events. Privileged mode gives it near-root access. |
+| Alloy | Docker socket | Discovers containers and reads their logs. The `:ro` flag does not limit the Docker API, so this is effectively root access; a socket proxy would reduce it. |
+
+### An error spike appears. How do I find the cause?
+1. On the **Application** dashboard, note when the 5xx ratio rose and whether request rate or latency changed with it.
+2. Read the log panel below, which shows the same time range. Drag across the spike to zoom in.
+3. In Explore (Loki), filter further: `{service="api", level="ERROR"} | status_code="500"`, then narrow by `| path="/debug/error"`.
+4. Check the **Containers** and **Host** dashboards for memory near its limit, CPU saturation or a full disk at that time.
+5. If the spike starts at a deploy, roll back; otherwise fix the failing path shown in the logs and confirm the ratio returns to zero.
+
+

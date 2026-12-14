@@ -45,6 +45,12 @@ logging.basicConfig(
 
 logger = logging.getLogger("app")
 
+# Send Uvicorn's own messages through the same JSON handler
+for name in ("uvicorn", "uvicorn.error"):
+    uvicorn_logger = logging.getLogger(name)
+    uvicorn_logger.handlers = []
+    uvicorn_logger.propagate = True
+
 
 # Prometheus metrics
 REQUEST_COUNT = Counter(
@@ -113,7 +119,15 @@ async def monitor_requests(request: Request, call_next):
 
             REQUEST_LATENCY.labels(method=method).observe(duration)
 
-            logger.info(
+            if status_code >= 500:
+                level = logging.ERROR
+            elif status_code >= 400:
+                level = logging.WARNING
+            else:
+                level = logging.INFO
+
+            logger.log(
+                level,
                 "request_completed",
                 extra={
                     "method": method,
@@ -138,6 +152,16 @@ async def root():
 @app.get("/health")
 async def health():
     return {"status": "healthy"}
+
+
+# Produces a 500 on demand to test alerts; disabled unless explicitly enabled
+@app.get("/debug/error", include_in_schema=False)
+async def debug_error():
+    if os.getenv("ENABLE_DEBUG_ENDPOINTS", "false").lower() != "true":
+        return Response(status_code=404)
+
+    logger.error("simulated failure requested")
+    return Response(status_code=500)
 
 
 # Prometheus metrics endpoint
