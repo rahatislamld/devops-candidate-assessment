@@ -313,6 +313,17 @@ Only Grafana (bound to 127.0.0.1) and the app publish ports. The other component
 
 ## Evidence
 
+### Terraform Infrastructure
+
+![AWS Terraform infrastructure](docs/screenshots/terraform-aws-terraform_infra.png)
+
+![AWS ECR Terraform](docs/screenshots/terraform-aws_ECR_terraform.png)
+
+![Production Terraform infrastructure](docs/screenshots/terraform-production_infra_terraform.png)
+
+![Staging Terraform infrastructure](docs/screenshots/terraform-staging_infra_terraform.png)
+
+
 **alert firing**
 
 ![alert firing](docs/screenshots/alert-firing.png)
@@ -320,14 +331,6 @@ Only Grafana (bound to 127.0.0.1) and the app publish ports. The other component
 **app root**
 
 ![app root](docs/screenshots/app_root.png)
-
-**aws terraform infra**
-
-![aws terraform infra](docs/screenshots/aws-terraform_infra.png)
-
-**aws ECR terraform**
-
-![aws ECR terraform](docs/screenshots/aws_ECR_terraform.png)
 
 **cadvisor metrics**
 
@@ -375,7 +378,6 @@ Only Grafana (bound to 127.0.0.1) and the app publish ports. The other component
 
 **k8s metrics**
 
-![k8s metrics](docs/screenshots/k8s-metrics.png)
 
 **k8s rollback zero failed**
 
@@ -408,14 +410,6 @@ Only Grafana (bound to 127.0.0.1) and the app publish ports. The other component
 **observability containers**
 
 ![observability containers](docs/screenshots/observability-containers.png)
-
-**production infra terraform**
-
-![production infra terraform](docs/screenshots/production_infra_terraform.png)
-
-**staging infra terraform**
-
-![staging infra terraform](docs/screenshots/staging_infra_terraform.png)
 
 **system health systemd**
 
