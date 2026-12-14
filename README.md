@@ -364,10 +364,6 @@ Only Grafana (bound to 127.0.0.1) and the app publish ports. The other component
 
 ![health check](docs/screenshots/health_check.png)
 
-**k8s grafana alerts**
-
-![k8s grafana alerts](docs/screenshots/k8s-grafana-alerts.png)
-
 **k8s ingress health**
 
 ![k8s ingress health](docs/screenshots/k8s-ingress-health.png)
