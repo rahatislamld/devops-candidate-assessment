@@ -303,11 +303,11 @@ Only Grafana (bound to 127.0.0.1) and the app publish ports. The other component
 
 ![Application dashboard](docs/screenshots/grafana-dashboard1.png)
 
-**Host dashboard**
+**Container dashboard**
 
 ![Host dashboard](docs/screenshots/Grafana-dashboard2.png)
 
-**Containers dashboard**
+**Host dashboard**
 
 ![Containers dashboard](docs/screenshots/Grafana-dashboard3.png)
 
