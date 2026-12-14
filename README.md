@@ -299,7 +299,125 @@ Only Grafana (bound to 127.0.0.1) and the app publish ports. The other component
 5. If the spike starts at a deploy, roll back; otherwise fix the failing path shown in the logs and confirm the ratio returns to zero.
 
 ### Dashboards
-<!-- Add the three dashboard screenshots below this line -->
+**Application dashboard**
+
+![Application dashboard](docs/screenshots/grafana-dashboard1.png)
+
+**Host dashboard**
+
+![Host dashboard](docs/screenshots/Grafana-dashboard2.png)
+
+**Containers dashboard**
+
+![Containers dashboard](docs/screenshots/Grafana-dashboard3.png)
+
+## Evidence
+
+### Terraform Infrastructure
+
+![AWS Terraform infrastructure](docs/screenshots/terraform-aws-terraform_infra.png)
+
+![AWS ECR Terraform](docs/screenshots/terraform-aws_ECR_terraform.png)
+
+![Production Terraform infrastructure](docs/screenshots/terraform-production_infra_terraform.png)
+
+![Staging Terraform infrastructure](docs/screenshots/terraform-staging_infra_terraform.png)
+
+
+**alert firing**
+
+![alert firing](docs/screenshots/alert-firing.png)
+
+**app root**
+
+![app root](docs/screenshots/app_root.png)
+
+**cadvisor metrics**
+
+![cadvisor metrics](docs/screenshots/cadvisor-metrics.png)
+
+**clusterinfo**
+
+![clusterinfo](docs/screenshots/clusterinfo.png)
+
+**discord alert**
+
+![discord alert](docs/screenshots/discord-alert.png)
+
+**github action1**
+
+![github action1](docs/screenshots/github_action1.png)
+
+**github action3**
+
+![github action3](docs/screenshots/github_action3.png)
+
+**github action4**
+
+![github action4](docs/screenshots/github_action4.png)
+
+**github action 2**
+
+![github action 2](docs/screenshots/github_action_2.png)
+
+**Grafana alert**
+
+![Grafana alert](docs/screenshots/Grafana-alert.png)
+
+**health check**
+
+![health check](docs/screenshots/health_check.png)
+
+**k8s grafana alerts**
+
+![k8s grafana alerts](docs/screenshots/k8s-grafana-alerts.png)
+
+**k8s ingress health**
+
+![k8s ingress health](docs/screenshots/k8s-ingress-health.png)
+
+**k8s metrics**
+
+
+**k8s rollback zero failed**
+
+![k8s rollback zero failed](docs/screenshots/k8s-rollback-zero-failed.png)
+
+**k8s rolling update**
+
+![k8s rolling update](docs/screenshots/k8s-rolling-update.png)
+
+**kubernetes hpa**
+
+![kubernetes hpa](docs/screenshots/kubernetes-hpa.png)
+
+**kubernetes resources**
+
+![kubernetes resources](docs/screenshots/kubernetes-resources.png)
+
+**loki error**
+
+![loki error](docs/screenshots/loki-error.png)
+
+**loki info**
+
+![loki info](docs/screenshots/loki-info.png)
+
+**metrics**
+
+![metrics](docs/screenshots/metrics.png)
+
+**observability containers**
+
+![observability containers](docs/screenshots/observability-containers.png)
+
+**system health systemd**
+
+![system health systemd](docs/screenshots/system-health-systemd.png)
+
+**system health validation**
+
+![system health validation](docs/screenshots/system-health-validation.png)
 
 ## System health script
 
@@ -419,3 +537,9 @@ A NAT gateway for private subnets would add roughly 40 or more. Hosting the moni
 - Promote the scanned image instead of building it again for release.
 - Keep secrets in AWS Secrets Manager and put a proxy in front of the Docker socket.
 - Pin Python dependencies with hashes, and add `terraform validate` and Kubernetes manifest checks to CI.
+
+## AI usage
+
+I used an AI assistant (Claude) to help write and review the CI/CD workflows,
+configuration, scripts and documentation. I ran and tested the results myself,
+and I can explain each part of the submission.
