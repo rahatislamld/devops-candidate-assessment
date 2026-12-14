@@ -29,3 +29,15 @@ def test_metrics():
     assert "http_requests_total" in response.text
     assert "http_errors_total" in response.text
     assert "http_request_duration_seconds" in response.text
+
+
+def test_debug_error_disabled_by_default(monkeypatch):
+    monkeypatch.delenv("ENABLE_DEBUG_ENDPOINTS", raising=False)
+
+    assert TestClient(app).get("/debug/error").status_code == 404
+
+
+def test_debug_error_when_enabled(monkeypatch):
+    monkeypatch.setenv("ENABLE_DEBUG_ENDPOINTS", "true")
+
+    assert TestClient(app).get("/debug/error").status_code == 500

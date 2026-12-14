@@ -34,3 +34,5 @@ override.tf.json
 .idea/
 .DS_Store
 coverage.xml
+
+monitoring/alertmanager/discord_url
